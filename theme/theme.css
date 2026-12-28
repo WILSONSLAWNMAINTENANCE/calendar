@@ -64,3 +64,50 @@
 .cal-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--foreground); text-decoration: none; font-size: 0.95rem; }
 .cal-nav a:hover { color: var(--accent); text-decoration: underline; }
 .cal-nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: a mown lawn (Dec 28, 2026). The list lies on two close greens in wide stripes, as a lawn
+   does after mowing; the strip of cut grass under the bar is the site's own, standing still; the sun sits beside today.
+   Big plain type, to be read outdoors on a phone. The colours are the home's site.css. Drawn new: sun.svg. */
+:root { --cal-radius: 14px; --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif; --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif; --cal-h1-weight: 800; --cal-h1-tracking: -0.02em; }
+:root, :root[data-theme="dark"] { --background: #0b0f08; --surface: #151b11; --foreground: #ecf1e6; --heading: #ecf1e6; --muted: #a9b89c; --border: #2b352a; --accent: #a3e635; --accent-strong: #bef264;
+  --surface-muted: #1c2614; --on-accent: #0b0f08; --sun: #fbbf24; --mow-1: #1d3010; --mow-2: #25400f; --sky: #16233f; }
+:root[data-theme="light"] { --background: #f7fbf0; --surface: #ffffff; --foreground: #1a2e0a; --heading: #1a2e0a; --muted: #4d6b2a; --border: #d9ecb8; --accent: #4d7c0f; --accent-strong: #365314;
+  --surface-muted: #ecfccb; --on-accent: #ffffff; --sun: #f59e0b; --mow-1: #a9d468; --mow-2: #bfe387; --sky: #d5e4f0; }
+@media (prefers-color-scheme: light) { :root:not([data-theme]) { --background: #f7fbf0; --surface: #ffffff; --foreground: #1a2e0a; --heading: #1a2e0a; --muted: #4d6b2a; --border: #d9ecb8; --accent: #4d7c0f;
+  --accent-strong: #365314; --surface-muted: #ecfccb; --on-accent: #ffffff; --sun: #f59e0b; --mow-1: #a9d468; --mow-2: #bfe387; --sky: #d5e4f0; } }
+html body.cal-body { font-size: 1.125rem; line-height: 1.6; background: linear-gradient(to bottom, var(--sky) 0, var(--background) 30rem) no-repeat, var(--background); }
+.cal-body .cal-top { border-bottom: 0; background: var(--background); }
+.cal-body .cal-top::after { content: ""; display: block; height: 6px; background: repeating-linear-gradient(90deg, #4d7c0f 0 28px, #65a30d 28px 56px); }
+.cal-body .cal-brand { font-weight: 800; font-size: 1.1rem; }
+.cal-body .cal-nav a { font-weight: 600; font-size: 1.05rem; }
+.cal-body .cal-kicker { display: none; }
+.cal-event-page .cal-kicker { display: block; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 700; }
+.cal-body .cal-intro { padding: 1.75rem 0 2rem; }
+.cal-body .cal h1 { font-size: clamp(2.5rem, 8vw, 4.25rem); line-height: 1.02; }
+.cal-body .cal h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; }
+.cal-body .cal-lead { font-size: 1.25rem; }
+
+.cal-body .cal-back a { color: var(--accent-strong); font-weight: 600; }
+
+/* The lawn. */
+.cal-body .cal-board { border: 0; border-radius: 18px; padding: clamp(1.1rem, 3vw, 1.75rem); min-height: 19rem; background: repeating-linear-gradient(90deg, var(--mow-1) 0 5.5rem, var(--mow-2) 5.5rem 11rem); }
+.cal-body .cal-board .cal-zone, .cal-body .cal-board .cal-status, .cal-body .cal-board .cal-find-count { color: var(--foreground); }
+.cal-body .cal-board .cal-chip:not([aria-pressed="true"]) { background: var(--surface); }
+.cal-body .cal-board .cal-find-input { background: var(--surface); }
+.cal-body .cal-empty { display: inline-block; max-width: 38rem; margin: 1.25rem 0 0; padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--surface); color: var(--foreground); font-size: 1.2rem; }
+.cal-body .cal-day { display: flex; align-items: center; gap: 0.6rem; border-bottom: 0; font-size: 1.45rem; font-weight: 800; margin-top: 1.8rem; }
+.cal-body .cal-day.is-today::before { content: ""; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--surface); }
+.cal-body .cal-day.is-today { position: relative; }
+.cal-body .cal-day.is-today::after { content: ""; position: absolute; left: 0.15rem; top: 50%; width: 1.6rem; height: 1.6rem; transform: translateY(calc(-50% - 0.15rem)); background: var(--sun); -webkit-mask: url("sun.svg") center / contain no-repeat; mask: url("sun.svg") center / contain no-repeat; }
+.cal-body .cal-item { background: var(--surface); border: 0; padding: 1.1rem 1.3rem; grid-template-columns: 9.5rem 1fr; }
+.cal-body .cal-item .cal-time { font-size: 1.15rem; font-weight: 800; }
+.cal-body .cal-title { font-size: 1.3rem; font-weight: 800; }
+.cal-body .cal-where { font-size: 1.05rem; font-weight: 600; }
+.cal-body .cal-cell { background: var(--surface); border-color: transparent; }
+.cal-body .cal-cell.cal-pad { background: transparent; }
+.cal-body .cal-grid-head li { color: var(--foreground); font-weight: 700; }
+.cal-body .cal-cell.cal-today { border-color: var(--sun); box-shadow: inset 0 0 0 2px var(--sun); }
+.cal-body .cal-cell.cal-today::after { content: ""; position: absolute; top: 0.4rem; right: 0.4rem; width: 1.3rem; height: 1.3rem; background: var(--sun); -webkit-mask: url("sun.svg") center / contain no-repeat; mask: url("sun.svg") center / contain no-repeat; }
+@media (max-width: 40rem) { .cal-body .cal-item { grid-template-columns: 1fr; } .cal-body .cal-cell.cal-today::after { display: none; } .cal-body .cal-board { background-size: auto; } }
+@media print { .cal-body .cal-board { background: none; } }
